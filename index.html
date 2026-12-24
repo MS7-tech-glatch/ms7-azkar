@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>MS7 أذكار</title>
+<link rel="icon" href="./icon.png">
+<meta name="theme-color" content="#0a1228">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#1b2430;--card:#f1f4f9;--ac:#1f6f50;--mu:#667085;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1228;--fg:#e6ecf8;--card:#121c3a;--ac:#7db4ff;--mu:#93a3c4}}
+:root[data-theme="dark"]{--bg:#0a1228;--fg:#e6ecf8;--card:#121c3a;--ac:#7db4ff;--mu:#93a3c4}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Tahoma,sans-serif}
+[hidden]{display:none!important}
+#app{max-width:520px;margin:auto;padding:16px}
+h1{text-align:center;color:var(--ac)}
+.b{display:block;width:100%;margin:10px 0;padding:18px;border:0;border-radius:14px;background:var(--card);color:var(--fg);font-size:20px;box-shadow:0 1px 4px #0002}
+.b.d{opacity:.5}
+table{width:100%;border-collapse:collapse;text-align:center;background:var(--card);border-radius:12px}
+td,th{padding:8px 2px;font-size:13px}
+.n{display:flex;justify-content:space-between;align-items:center}
+.n button{border:0;background:none;color:var(--ac);font-size:16px}
+#s{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px);user-select:none}
+#bar{height:6px;background:var(--card);border-radius:3px;margin-top:12px}
+#bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+#t{flex:1;overflow:auto;display:flex;align-items:center;font-size:26px;line-height:2.1;text-align:center;font-family:'Traditional Arabic',Amiri,serif}
+#c{text-align:center;font-size:22px;color:var(--ac);padding:12px}
+.x{border:0;background:none;color:var(--mu);font-size:16px;padding:10px 0;text-align:right}
+.top{display:flex;justify-content:space-between}
+.e{font-family:Tahoma,sans-serif;font-size:15px;line-height:1.9;color:var(--mu);margin-top:16px;padding-top:12px;border-top:1px solid #8884}
+#dr{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.li{display:flex;justify-content:space-between;gap:8px;padding:12px 4px;border-bottom:1px solid #8884;font-size:15px}
+.cu{color:var(--ac);font-weight:bold}
+#bk{position:fixed;inset:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 12px env(safe-area-inset-bottom,0px);max-width:720px;margin:auto}
+#pg{flex:1;position:relative;perspective:1400px;margin:8px 0}
+.pgc{position:absolute;inset:0;background:var(--card);border-radius:10px;padding:16px;overflow:auto;box-shadow:0 2px 8px #0003;transform-origin:right center;font-size:20px;line-height:2;font-family:'Traditional Arabic',Amiri,serif}
+.out{transition:transform .5s,opacity .5s;transform:rotateY(-100deg);opacity:0;z-index:2}
+.in{z-index:2;animation:inn .5s}
+@keyframes inn{from{transform:rotateY(-100deg);opacity:0}}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.nm{background:var(--bg);border-radius:10px;padding:10px 4px;text-align:center;font-size:22px}
+.nm{display:flex;flex-direction:column;justify-content:center;font-size:19px;line-height:1.4;cursor:pointer}
+.nm small{display:block;color:var(--mu);font-size:12px}
+body{transition:background .3s,color .3s}
+#t{justify-content:center}
+#t>div{width:100%;text-align:center}
+.hero{position:relative;text-align:center;padding:18px 0;overflow:hidden;border-radius:18px;margin-bottom:8px}
+.hero::before,.hero::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;filter:blur(40px);opacity:.35;animation:fl 8s ease-in-out infinite alternate}
+.hero::before{background:var(--ac);left:10%;top:-30px}
+.hero::after{background:#4a7cff;right:10%;bottom:-40px;animation-delay:-4s}
+@keyframes fl{to{transform:translate(60px,20px) scale(1.2)}}
+.hero h1{position:relative;margin:0;font-size:56px;letter-spacing:6px;background:linear-gradient(90deg,var(--ac),#4a7cff,var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;transition:transform .3s}
+.hero:hover h1{transform:scale(1.06)}
+@keyframes sh{to{background-position:200% center}}
+#tg{position:absolute;top:8px;left:8px;z-index:2;border:0;background:var(--card);color:var(--fg);width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 1px 4px #0003}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.hero h1{animation:none}}
+.acct{text-align:center;font-size:13px;margin:6px 0;color:var(--mu)}
+.acct button{border:0;background:none;color:var(--ac);font-size:13px}
+.acct .b{color:var(--fg);font-size:16px;padding:12px}
+</style></head><body>
+<div id="app"></div><div id="s" hidden></div>
+<script src="./app.js"></script>
+<script type="module" src="/src/cloud.js"></script></body></html>

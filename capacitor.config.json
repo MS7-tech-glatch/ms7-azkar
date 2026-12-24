@@ -1,0 +1,8 @@
+{
+  "appId": "com.ms7.azkar",
+  "appName": "MS7",
+  "webDir": "dist",
+  "plugins": {
+    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] }
+  }
+}
