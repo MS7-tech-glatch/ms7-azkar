@@ -241,7 +241,7 @@ try{const s=localStorage.getItem('ms7t');if(s)document.documentElement.dataset.t
 function acct(){const u=window.cloud&&cloud.user;
  return u?`<div class="acct">☁️ ${u.email} · <button onclick="cloud.logout()">خروج</button></div>`:`<div class="acct"><button class="b" onclick="cloud.login()">تسجيل الدخول بجوجل للمزامنة</button></div>`}
 function apkBtn(){const n=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
- return n?'':`<a class="b" style="text-align:center;text-decoration:none;margin-top:18px" href="ms7-adhkar.apk" download>تحميل التطبيق (APK)</a>`}
+ return n?'':`<a class="b" style="text-align:center;text-decoration:none;margin-top:18px"href="https://github.com/MS7-tech-glatch/ms7-azkar/releases/latest/download/ms7-adhkar.apk">تحميل التطبيق (APK)</a>`}
 window.mergeRemote=r=>{let ch=false,back=false;
  for(const k in r){D[k]=D[k]||{};for(const f of['m','e'])if(r[k][f]&&!D[k][f]){D[k][f]=1;ch=true}}
  for(const k in D)for(const f of['m','e'])if(D[k][f]&&!(r[k]&&r[k][f]))back=true;
