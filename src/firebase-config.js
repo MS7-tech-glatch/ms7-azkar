@@ -5,5 +5,5 @@ export const firebaseConfig = {
   projectId:"ms7-azkar",
   storageBucket:"ms7-azkar.firebasestorage.app",
   messagingSenderId:"825545373580",
-  appId: "PASTE_HERE""1:825545373580:web:e3ad37f86dd77f00d508a9",
+  appId:"1:825545373580:web:e3ad37f86dd77f00d508a9",
 };
