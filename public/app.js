@@ -272,10 +272,11 @@ function home(){S.hidden=true;bkE.hidden=true;A.hidden=false;
  A.innerHTML=`<div class="top2"><div class="hero brand"><h1>MS7</h1><button id="tg" onclick="tgl()">${cur()=='dark'?'\u2600\ufe0f':'\ud83c\udf19'}</button></div>${acct()}</div><div class="grid2">${right}${calHtml()}</div>${apkBtn()}`}
 let sx=0,sy=0,sdn=false,lsw=0;
 bkE.style.touchAction='pan-y';
-bkE.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;sdn=true});
-bkE.addEventListener('pointerup',e=>{if(!sdn)return;sdn=false;const dx=e.clientX-sx,dy=e.clientY-sy;
- if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.2)return;lsw=Date.now();const d=dx>0?1:-1;
- if(nmOn){if(!det)nmGo(d)}else flip(d)});
+const swp=(dx,dy)=>{if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.2||Date.now()-lsw<400)return;lsw=Date.now();const d=dx>0?1:-1;if(nmOn){if(!det)nmGo(d)}else flip(d)};
+bkE.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'){sx=e.clientX;sy=e.clientY;sdn=true}});
+bkE.addEventListener('pointerup',e=>{if(e.pointerType=='mouse'&&sdn){sdn=false;swp(e.clientX-sx,e.clientY-sy)}});
+bkE.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+bkE.addEventListener('touchend',e=>{const t=e.changedTouches[0];swp(t.clientX-sx,t.clientY-sy)},{passive:true});
 bkE.addEventListener('click',e=>{if(Date.now()-lsw<400){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('keydown',e=>{if(bkE.hidden||det)return;const d=e.key=='ArrowLeft'?1:e.key=='ArrowRight'?-1:0;if(d){if(nmOn)nmGo(d);else flip(d)}});
 home();
