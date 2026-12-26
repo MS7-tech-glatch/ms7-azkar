@@ -112,7 +112,7 @@ let bp,bpg,bl=0;
 function pagesOf(k){const b=BK[k];if(b.n){const r=[...(b.p||[])];for(let j=0;j<b.n.length;j+=20)r.push('<div class="gr">'+b.n.slice(j,j+20).map((x,m)=>`<div class="nm"><small>${j+m+1}</small>${x}</div>`).join('')+'</div>');return r}return b.p}
 function pn(){$('pn').textContent=(bp+1)+' / '+bpg.length}
 function book(k){nmOn=0;bpg=pagesOf(k);if(!bpg.length)bpg=['<p style="text-align:center;margin-top:30%;color:var(--mu)">المحتوى هيتضاف قريباً</p>'];bp=0;A.hidden=true;S.hidden=true;bkE.hidden=false;
- bkE.innerHTML=`<div class="top"><button class="x" onclick="home()">الرئيسية</button><b style="align-self:center">${BK[k].t}</b><span style="width:50px"></span></div><div id="pg"><div class="pgc">${bpg[0]}</div></div><div class="top"><button class="x" onclick="flip(-1)">▶ السابق</button><span id="pn" style="align-self:center"></span><button class="x" onclick="flip(1)">التالي ◀</button></div>`;pn()}
+ bkE.innerHTML=`<div class="top"><button class="x" onclick="home()">الرئيسية</button><b style="align-self:center">${BK[k].t}</b><span style="width:50px"></span></div><div id="pg"><div class="pgc">${bpg[0]}</div></div><div class="top" style="justify-content:center;gap:14px"><span id="pn" style="align-self:center"></span><small style="color:var(--mu);align-self:center">↔ اسحب لتقليب الصفحات</small></div>`;pn()}
 function flip(d){const j=bp+d;if(j<0||j>=bpg.length||Date.now()-bl<500)return;bl=Date.now();
  const pg=$('pg'),old=pg.lastElementChild,n=document.createElement('div');n.className='pgc';n.innerHTML=bpg[j];
  if(d>0){pg.insertBefore(n,old);old.classList.add('out');setTimeout(()=>old.remove(),500)}
@@ -223,7 +223,7 @@ function nmHtml(){if(ni<0)return BK.names.p[0];return `<div class="gr" style="he
 function pn2(){const t=1+Math.ceil(NM.length/per);$('pn').textContent=(ni<0?1:ni/per+2)+' / '+t}
 function nm(){nmOn=1;det=0;A.hidden=true;S.hidden=true;bkE.hidden=false;ni=-1;nmLay()}
 function nmLay(){
- bkE.innerHTML=`<div class="top"><button class="x" onclick="home()">الرئيسية</button><b style="align-self:center">أسماء الله الحسنى</b><span style="width:50px"></span></div><div id="pg"><div class="pgc"></div></div><div class="top"><button class="x" onclick="nmGo(-1)">▶ السابق</button><span id="pn" style="align-self:center"></span><button class="x" onclick="nmGo(1)">التالي ◀</button></div>`;
+ bkE.innerHTML=`<div class="top"><button class="x" onclick="home()">الرئيسية</button><b style="align-self:center">أسماء الله الحسنى</b><span style="width:50px"></span></div><div id="pg"><div class="pgc"></div></div><div class="top" style="justify-content:center;gap:14px"><span id="pn" style="align-self:center"></span><small style="color:var(--mu);align-self:center">↔ اسحب لتقليب الصفحات</small></div>`;
  const pg=$('pg');nc=Math.max(2,Math.floor((pg.clientWidth-32)/115));nr=Math.max(2,Math.floor((pg.clientHeight-32)/72));per=nc*nr;
  if(ni>=0)ni=Math.floor(ni/per)*per;
  pg.firstChild.innerHTML=nmHtml();pn2()}
@@ -241,7 +241,7 @@ try{const s=localStorage.getItem('ms7t');if(s)document.documentElement.dataset.t
 function acct(){const u=window.cloud&&cloud.user;
  return u?`<div class="acct">☁️ ${u.email} · <button onclick="cloud.logout()">خروج</button></div>`:`<div class="acct"><button class="b" onclick="cloud.login()">تسجيل الدخول بجوجل للمزامنة</button></div>`}
 function apkBtn(){const n=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
- return n?'':`<a class="b" style="text-align:center;text-decoration:none;margin-top:18px"href="https://github.com/MS7-tech-glatch/ms7-azkar/releases/latest/download/ms7-adhkar.apk">تحميل التطبيق (APK)</a>`}
+ return n?'':`<a class="b" style="text-align:center;text-decoration:none;margin-top:18px" href="https://github.com/MS7-tech-glatch/ms7-azkar/releases/latest/download/ms7-adhkar.apk">تحميل التطبيق (APK)</a>`}
 window.mergeRemote=r=>{let ch=false,back=false;
  for(const k in r){D[k]=D[k]||{};for(const f of['m','e'])if(r[k][f]&&!D[k][f]){D[k][f]=1;ch=true}}
  for(const k in D)for(const f of['m','e'])if(D[k][f]&&!(r[k]&&r[k][f]))back=true;
@@ -249,4 +249,33 @@ window.mergeRemote=r=>{let ch=false,back=false;
  return back};
 window.onAuth=()=>{if(!A.hidden)home()};
 
+
+let view='home',cm=0;
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const tile=(ic,t,s,oc,off)=>`<button class="tile${off?' d':''}" ${off?'disabled':`onclick="${oc}"`}><span class="ic">${ic}</span><b>${t}</b><small>${s}</small></button>`;
+let sel=null;
+function calHtml(){
+ const n=new Date(),b=new Date(n.getFullYear(),n.getMonth()+cm,1),y=b.getFullYear(),m=b.getMonth();
+ const off=(b.getDay()+1)%7,dim=new Date(y,m+1,0).getDate(),tk=key(n),sk=sel||tk;let c='',cm_=0,ce_=0;
+ for(const w of['س','ح','ن','ث','ر','خ','ج'])c+=`<span class="wd">${w}</span>`;
+ for(let i=0;i<off;i++)c+='<span></span>';
+ for(let d=1;d<=dim;d++){const k=key(new Date(y,m,d)),r=D[k]||{},t=(r.m?1:0)+(r.e?1:0);if(r.m)cm_++;if(r.e)ce_++;
+  c+=`<span class="dy ${t?'ok ':''}${k==tk?'tdy ':''}${k==sk?'sel':''}" onclick="sel='${k}';home()">${ai(d)}${t?'<br><b>'+'✓'.repeat(t)+'</b>':''}</span>`}
+ const r=D[sk]||{},p=sk.split('-'),ttl=`${ai(+p[2])} ${MN[+p[1]-1]} ${ai(+p[0])}`;
+ const it=(r.m?'<div class="di"><span>أذكار الصباح</span><b>✓</b></div>':'')+(r.e?'<div class="di"><span>أذكار المساء</span><b>✓</b></div>':'');
+ return `<div class="calc"><div class="n"><button onclick="cm--;home()">→ السابق</button><b>${MN[m]} ${ai(y)}</b><button onclick="cm++;home()">التالي ←</button></div><div class="cg">${c}</div><div class="dt"><b>${ttl}</b>${it||'<p class="acct">لا يوجد نشاط في هذا اليوم</p>'}</div><p class="acct">هذا الشهر: صباح ${ai(cm_)} · مساء ${ai(ce_)}</p></div>`}
+function home(){S.hidden=true;bkE.hidden=true;A.hidden=false;
+ let right;
+ if(view=='home')right=`<div class="secs">${tile('✨','أسماء الله الحسنى','الأسماء مع الشرح',"nm()")}${tile('📿','الأذكار','الصباح والمساء',"view='azkar';home()")}${tile('🤲','الدعاء','الفضل والآداب والأوقات',"view='dua';home()")}${tile('📖','القصص','قريباً','',1)}</div>`;
+ else{const az=view=='azkar',L=az?[['الأذكار (قريباً)',''],['☀️ أذكار الصباح',"go('m')"],['🌙 أذكار المساء',"go('e')"]]:[['فضل الدعاء',"book('fadl')"],['آداب الدعاء وأسباب الإجابة',"book('adab')"],['أوقات وأحوال وأماكن يستجاب فيها الدعاء',"book('awqat')"],['الدعاء من الكتاب والسنة (قريباً)','']];
+  right=`<div><button class="x" onclick="view='home';home()">→ الرئيسية</button><h2>${az?'الأذكار':'الدعاء'}</h2>${L.map(x=>x[1]?`<button class="b" onclick="${x[1]}">${x[0]}</button>`:`<button class="b d" disabled>${x[0]}</button>`).join('')}</div>`}
+ A.innerHTML=`<div class="top2"><div class="hero brand"><h1>MS7</h1><button id="tg" onclick="tgl()">${cur()=='dark'?'\u2600\ufe0f':'\ud83c\udf19'}</button></div>${acct()}</div><div class="grid2">${right}${calHtml()}</div>${apkBtn()}`}
+let sx=0,sy=0,sdn=false,lsw=0;
+bkE.style.touchAction='pan-y';
+bkE.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;sdn=true});
+bkE.addEventListener('pointerup',e=>{if(!sdn)return;sdn=false;const dx=e.clientX-sx,dy=e.clientY-sy;
+ if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.2)return;lsw=Date.now();const d=dx>0?1:-1;
+ if(nmOn){if(!det)nmGo(d)}else flip(d)});
+bkE.addEventListener('click',e=>{if(Date.now()-lsw<400){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('keydown',e=>{if(bkE.hidden||det)return;const d=e.key=='ArrowLeft'?1:e.key=='ArrowRight'?-1:0;if(d){if(nmOn)nmGo(d);else flip(d)}});
 home();
